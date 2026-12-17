@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+.run/
+.pnpm-store/
+.traceway/
+*.tsbuildinfo
+*.log

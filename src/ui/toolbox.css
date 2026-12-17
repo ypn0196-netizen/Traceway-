@@ -1,0 +1,215 @@
+.toolbox {
+  display: grid;
+  grid-template-columns: clamp(190px, 17vw, 250px) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.tool-catalog {
+  gap: 14px;
+  padding: 17px 13px;
+  overflow: auto;
+}
+.tool-catalog .query {
+  flex: none;
+}
+.tool-catalog > div:last-child {
+  display: grid;
+  gap: 3px;
+}
+.tool-catalog button {
+  justify-content: flex-start;
+  background: none;
+  border-color: transparent;
+  padding: 10px 13px;
+  gap: 10px;
+  font-size: 13px;
+  text-align: left;
+}
+.tool-catalog button:hover {
+  background: var(--hover);
+}
+.tool-catalog button > svg {
+  color: var(--sub);
+}
+.tool-catalog button[aria-current='true'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.tool-catalog button[aria-current='true'] svg {
+  color: inherit;
+}
+.tool-desk {
+  padding: 25px clamp(18px, 3vw, 48px) 40px;
+}
+.desk-head,
+.desk-head h2,
+.desk-head small,
+.tool-options,
+.text-editors label > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.desk-head h2 {
+  font-size: 22px;
+}
+.desk-head h2 svg.lucide {
+  width: 23px;
+  height: 23px;
+  color: var(--accent);
+}
+.desk-head p {
+  color: var(--sub);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.desk-head small {
+  gap: 6px;
+  font-size: 11px;
+  color: var(--accent);
+}
+.tool-options {
+  margin: 22px 0 12px;
+}
+.tool-options button {
+  font-size: 12px;
+}
+.tool-options .segments {
+  padding: 3px;
+}
+.tool-options .segments button {
+  padding: 5px 12px;
+}
+.text-editors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.text-editors.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.text-editors label,
+.desk-results {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--well);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.text-editors label:focus-within {
+  border-color: var(--mint-line);
+}
+.text-editors label > span,
+.desk-results > .line-title {
+  justify-content: space-between;
+  background: var(--surface);
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--body);
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.text-editors textarea,
+.desk-results pre {
+  width: 100%;
+  font: 13px/1.85 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  background: none;
+  border: 0;
+  min-height: 190px;
+  padding: 15px;
+  color: var(--code-fg);
+  resize: vertical;
+  max-height: 55dvh;
+  overflow: auto;
+}
+.text-editors textarea:focus-visible {
+  outline: 0;
+}
+.desk-results {
+  margin-top: 17px;
+}
+.desk-results > .line-title {
+  padding-block: 5px;
+  flex-wrap: wrap;
+}
+.desk-results h3 {
+  font-size: 13px;
+}
+.desk-results pre {
+  min-height: 180px;
+  max-height: 55dvh;
+}
+.desk-results pre > div {
+  padding: 1px 7px;
+}
+.desk-results .error-text {
+  margin: 10px;
+}
+.color-sample {
+  width: 45px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.tool-options.send-result {
+  margin-top: 15px;
+}
+@media (max-width: 760px) {
+  .toolbox {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .tool-catalog {
+    padding: 9px 12px;
+    gap: 7px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tool-catalog .query {
+    height: 31px;
+  }
+  .tool-catalog > div:last-child {
+    display: flex;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .tool-catalog button {
+    padding: 7px 9px;
+    flex: none;
+    font-size: 12px;
+  }
+  .tool-desk {
+    padding: 15px;
+  }
+  .desk-head h2 {
+    font-size: 18px;
+  }
+  .text-editors.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .text-editors textarea,
+  .desk-results pre {
+    min-height: 122px;
+    font-size: 12px;
+  }
+  .tool-options {
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .tool-options button,
+  .tool-options .segments button {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+  .desk-results > .line-title {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+}

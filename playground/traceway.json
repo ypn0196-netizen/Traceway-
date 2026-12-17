@@ -1,0 +1,44 @@
+{
+  "vocabulary": { "收银台": ["submitOrder", "payOrder", "charge"], "优惠券": ["discountLabel"] },
+  "agentRules": [
+    {
+      "id": "confirm-payment",
+      "title": "先核对支付单位",
+      "path": "server/*",
+      "keywords": ["支付", "付款", "pay"],
+      "body": "支付服务统一接收整数分。追踪价格从页面到服务的每一次转换，避免重复换算。"
+    },
+    {
+      "id": "test-order",
+      "title": "验证金额边界",
+      "roles": ["review", "test"],
+      "keywords": ["支付", "金额", "pay"],
+      "body": "回归覆盖小数金额、重复提交和非法数量，注明实际命令、业务断言与没有覆盖的环境。"
+    },
+    {
+      "id": "keep-ui",
+      "title": "保留用户输入",
+      "roles": ["implement"],
+      "path": "web/*",
+      "body": "失败时保留表单输入和可重试选项，不修改服务契约来绕过页面错误。"
+    }
+  ],
+  "rules": [
+    {
+      "id": "amount-units",
+      "name": "支付金额单位",
+      "match": { "path": "/api/orders/*/pay", "status": 422, "contains": "AMOUNT_UNIT_INVALID" },
+      "level": "P0",
+      "owner": "支付模块",
+      "hint": "订单页传入 128.50 元，支付服务要求整数分。检查提交前的单位转换，应传入 12850 分。",
+      "verify": "重新提交订单 1086，确认 HTTP 200、支付成功，且服务记录的金额是 12850 分。"
+    },
+    {
+      "id": "stock",
+      "name": "库存校验",
+      "match": { "path": "/api/cart/items", "status": 409 },
+      "hint": "检查数量选择器是否沿用了旧库存。提交前核对可购上限，并保留服务端的二次校验。",
+      "verify": "选择 2 件可以加入购物车，选择 6 件时提示剩余 3 件，不重复提交。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Traceway · 寻迹</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img alt="" src="mark.svg" /><b>Traceway</b><small>寻迹</small><span id="signal">连接中…</span>
+    </header>
+    <main>
+      <div class="context">
+        <div class="site-row"><strong id="site">正在识别页面</strong><span id="live">未开启</span></div>
+        <label>关联项目<select id="project" aria-label="关联项目"></select></label>
+        <div class="buttons">
+          <button id="toggle" class="primary" disabled>开启本站采集</button
+          ><button disabled id="mark">标记元素</button>
+        </div>
+        <div id="status" role="status"></div>
+      </div>
+      <div class="rec-head"><strong>最近问题</strong><button id="dismiss" class="text">清除列表</button></div>
+      <div id="recent"></div>
+      <button id="workspace">打开问题工作台 <span>↗</span></button>
+      <details id="advanced">
+        <summary>本地连接与采集范围</summary>
+        <form>
+          <label>本机端口<input id="port" type="number" min="1" max="65535" value="18765" required /></label
+          ><button>重连</button>
+        </form>
+        <small
+          >仅采集你开启的网页来源。记录路径、点击线索、调用栈和错误摘要，不保存表单输入或完整请求体。切换端口会停止现有网站的采集。</small
+        >
+      </details>
+    </main>
+  </body>
+</html>

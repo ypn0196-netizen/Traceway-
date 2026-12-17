@@ -1,0 +1,5 @@
+- insert:
+    - id: traceway
+      name: dsh-plugin-traceway
+      config:
+        port: 18765

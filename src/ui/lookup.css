@@ -1,0 +1,116 @@
+dialog.lookup {
+  width: min(1000px, 94vw);
+}
+.lookup .query {
+  height: 42px;
+}
+.lookup .query input {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+}
+.lookup-grid {
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 295px;
+}
+.lookup-list {
+  background: var(--surface);
+  overflow-y: auto;
+  max-height: min(46vh, 435px);
+  border-right: 1px solid var(--border);
+}
+.lookup-list button {
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  padding: 12px 15px;
+  gap: 6px;
+}
+.lookup-list button:hover {
+  background: var(--hover);
+}
+.lookup-list button[aria-selected='true'] {
+  background: var(--tint);
+  color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.lookup-list button div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.lookup-list b,
+.lookup-list code {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lookup-list code {
+  color: var(--sub);
+  font-size: 11px;
+}
+.lookup-list small {
+  color: var(--sub);
+  font-size: 10px;
+  padding: 1px 5px;
+  background: var(--base);
+  border-radius: 4px;
+  flex: none;
+}
+.lookup-code {
+  background: var(--well);
+  min-width: 0;
+}
+.lookup-hint {
+  color: var(--sub);
+  min-height: 100%;
+  padding: 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: center;
+  align-items: center;
+}
+.lookup-hint svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+.lookup-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: end;
+}
+.lookup-footer small {
+  margin-right: auto;
+}
+@media (max-width: 700px) {
+  .lookup-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(140px, 22dvh) minmax(170px, auto);
+  }
+  .lookup-list {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .lookup-code .editor-body {
+    max-height: 25dvh;
+  }
+  .lookup-footer small {
+    width: 100%;
+  }
+}

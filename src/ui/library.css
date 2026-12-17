@@ -1,0 +1,525 @@
+.library-room {
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(265px, 23.5vw, 372px) minmax(0, 1fr);
+  min-height: 0;
+}
+.library-list,
+.conversation,
+.tool-catalog {
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.lib-tools,
+.talk-head,
+.talk-entry {
+  padding: 17px;
+  display: grid;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.lib-tools .primary,
+.lib-batch button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.lib-tools select,
+.spec-toolbar select,
+.talk-entry textarea,
+.lib-sheet textarea,
+.edit-slice input,
+.edit-slice textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--focus-border);
+  background: var(--well);
+  color: var(--body);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font: 13px/1.6 var(--font);
+  text-overflow: ellipsis;
+}
+.lib-batch,
+.thread-row,
+.thread-row strong,
+.history-notice,
+.selection-bar,
+.spec-toolbar,
+.spec-intro,
+.spec-part h3,
+.doc-actions,
+.talk-fields,
+.awaiting,
+.lib-back,
+.talk-entry .buttons {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.lib-batch {
+  justify-content: space-between;
+}
+.lib-batch button {
+  flex: auto;
+}
+.lib-batch button.icon {
+  flex: none;
+}
+.lib-scroll,
+.talk-main {
+  overflow: auto;
+  min-height: 0;
+  flex: auto;
+  overscroll-behavior: contain;
+}
+.thread-row {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 17px;
+  gap: 10px;
+}
+.thread-row.current {
+  background: var(--tint-2);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.thread-row:hover {
+  background: var(--hover);
+}
+.thread-row > button {
+  display: grid;
+  justify-content: stretch;
+  flex: 1;
+  background: none;
+  border: 0;
+  padding: 0;
+  gap: 6px;
+  text-align: left;
+  min-width: 0;
+}
+.thread-row strong,
+.thread-row small,
+.thread-tags {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.thread-row strong {
+  color: var(--text);
+  font-size: 13px;
+}
+.thread-row strong svg {
+  color: var(--orange);
+  margin-right: 6px;
+  width: 13px;
+}
+.thread-tags {
+  font-size: 11px;
+  color: var(--accent);
+}
+.lib-detail .blank-main,
+.workshop-welcome {
+  min-height: 78%;
+  max-width: 590px;
+  margin: auto;
+}
+.lib-back.link,
+.spec-toolbar .talk-switch {
+  display: none;
+}
+.lib-sheet,
+.spec-inner {
+  max-width: 910px;
+  padding: 25px clamp(21px, 3.2vw, 49px) 50px;
+  margin: auto;
+}
+.lib-sheet > .line-title {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.lib-sheet h2,
+.spec-inner h1 {
+  font-size: clamp(19px, 1.8vw, 25px);
+  line-height: 1.45;
+  font-weight: 620;
+  margin: 15px 0 18px;
+}
+.memo,
+.slice,
+.edit-slice {
+  display: grid;
+  gap: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 15px 17px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--body);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.memo h3 svg {
+  color: var(--accent);
+}
+.memo p,
+.slice p,
+.message-item p,
+.spec-part p,
+.spec-intro p,
+.edit-slice {
+  font-size: 13px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--body);
+}
+.memo .link,
+.slice .link {
+  justify-self: start;
+  white-space: normal;
+  text-align: left;
+}
+.history-notice {
+  margin-top: 13px;
+  flex-wrap: wrap;
+}
+.history-notice p,
+.history-notice button {
+  font-size: 12px;
+  color: var(--sub);
+}
+.selection-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 14px 0;
+  background: var(--base);
+  border-bottom: 1px solid var(--border);
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.selection-bar button {
+  font-size: 12px;
+}
+.messages {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding: 16px 0;
+}
+.message-item {
+  display: grid;
+  gap: 9px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.message-item .line-title {
+  gap: 7px;
+  font-size: 12px;
+  color: var(--sub);
+  flex-wrap: wrap;
+}
+.message-item .line-title b {
+  color: var(--body);
+}
+.message-item .line-title small {
+  font-size: 11px;
+}
+.message-item .line-title > svg {
+  width: 15px;
+  color: var(--accent);
+}
+.message-item.user .line-title > svg {
+  color: var(--blue);
+}
+.message-item .tick {
+  margin-left: auto;
+  font-size: 11px;
+}
+.message-item.picked {
+  background: var(--tint-2);
+  border-color: var(--mint-line);
+}
+textarea.transcript {
+  min-height: 232px;
+}
+.spec-room {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.spec-toolbar {
+  padding: 12px 20px;
+  flex: none;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.spec-toolbar select {
+  width: min(38%, 400px);
+  font-size: 13px;
+}
+.spec-toolbar button {
+  font-size: 12px;
+  gap: 6px;
+}
+.spec-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(305px, 35%) minmax(0, 1fr);
+  min-height: 0;
+}
+.talk-head .segments {
+  width: 100%;
+}
+.talk-head .segments button {
+  padding-block: 6px;
+  font-size: 12px;
+}
+.talk-main {
+  padding: 0 16px;
+}
+.talk-main .message-item {
+  background: var(--upper);
+}
+.talk-main .message-item.user {
+  border-color: var(--mint-line);
+  background: var(--tint-2);
+}
+.talk-main .message-item.guide {
+  background: transparent;
+  border-color: transparent;
+  padding: 5px;
+}
+.talk-main .message-item.guide p {
+  color: var(--sub);
+}
+.talk-entry {
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+  gap: 10px;
+}
+.talk-entry textarea {
+  min-height: 85px;
+  max-height: 27dvh;
+}
+.talk-entry b {
+  font-size: 13px;
+}
+.talk-entry .buttons {
+  justify-content: space-between;
+}
+.talk-entry .buttons button {
+  font-size: 12px;
+  padding-inline: 10px;
+}
+.talk-fields {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.talk-fields button {
+  font-size: 11px;
+  padding: 4px 7px;
+  flex: auto;
+  gap: 3px;
+  background: none;
+  border-color: var(--border);
+  color: var(--sub);
+}
+.talk-fields button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--mint-line);
+}
+.talk-fields button svg.lucide {
+  width: 11px;
+  height: 11px;
+  color: var(--accent);
+}
+.awaiting {
+  padding: 12px;
+  font-size: 12px;
+  color: var(--accent);
+}
+.awaiting .dot {
+  animation: breathe 1.2s infinite;
+}
+.spec-inner {
+  max-width: 970px;
+  padding-bottom: 0;
+}
+.spec-inner > .line-title code {
+  font: 12px var(--mono);
+  color: var(--sub);
+}
+.spec-intro {
+  margin: 17px 0;
+  padding: 14px 16px;
+  align-items: start;
+  gap: 11px;
+  border: 1px solid var(--mint-line);
+  border-radius: 10px;
+  background: var(--tint-2);
+}
+.spec-intro svg {
+  color: var(--accent);
+  margin-top: 4px;
+}
+.spec-intro p {
+  font-size: 14px;
+}
+.spec-part {
+  padding: 14px 2px 16px;
+  border-bottom: 1px solid var(--hair);
+}
+.spec-part h3 {
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.spec-part h3 span,
+.slice > .line-title code {
+  font: 12px var(--mono);
+  color: var(--accent);
+}
+.spec-part p {
+  padding-left: 24px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.spec-source {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0;
+}
+.slice p b {
+  color: var(--sub);
+  margin-right: 9px;
+}
+.doc-actions {
+  position: sticky;
+  bottom: 0;
+  padding: 13px 0 19px;
+  background: var(--base);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.doc-actions button {
+  font-size: 12px;
+}
+.past-doc summary {
+  cursor: pointer;
+  padding: 9px;
+}
+.past-doc pre {
+  margin-bottom: 10px;
+}
+@media (max-width: 1100px) {
+  .spec-inner {
+    padding-inline: 20px;
+  }
+  .lib-sheet {
+    padding-inline: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .library-room {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .library-room .library-list,
+  .library-room.list-open .lib-detail {
+    display: none;
+  }
+  .library-room.list-open .library-list {
+    display: flex;
+  }
+  .lib-back.link,
+  .spec-toolbar .talk-switch {
+    display: inline-flex;
+  }
+  .lib-back.link {
+    margin: 12px 15px 0;
+  }
+  .lib-sheet {
+    padding: 12px 15px 35px;
+  }
+  .spec-toolbar {
+    gap: 5px;
+    padding: 9px 12px;
+  }
+  .spec-toolbar button {
+    padding: 6px;
+  }
+  .spec-toolbar button span {
+    display: none;
+  }
+  .spec-toolbar select {
+    width: auto;
+    flex: 1 1 90px;
+    max-width: 55%;
+  }
+  .spec-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spec-split .conversation,
+  .show-talk .spec-body {
+    display: none;
+  }
+  .show-talk .conversation {
+    display: flex;
+  }
+  .spec-inner {
+    padding: 18px 16px 0;
+  }
+  .spec-part p {
+    font-size: 13px;
+  }
+  .spec-intro {
+    padding: 12px;
+  }
+  .doc-actions {
+    gap: 6px;
+  }
+  .doc-actions button {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+  .talk-entry,
+  .talk-head {
+    padding: 12px;
+  }
+  .talk-entry textarea {
+    min-height: 75px;
+  }
+  .workshop-welcome {
+    min-height: 0;
+    overflow: auto;
+  }
+}
+@media (max-width: 410px) {
+  .selection-bar {
+    gap: 5px;
+  }
+  .selection-bar .tick,
+  .selection-bar button {
+    font-size: 11px;
+  }
+  .selection-bar .primary {
+    padding: 6px 9px;
+  }
+  .selection-bar button svg {
+    display: none;
+  }
+  .spec-toolbar .icon {
+    width: 22px;
+  }
+}

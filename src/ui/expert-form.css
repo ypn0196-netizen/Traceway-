@@ -1,0 +1,115 @@
+.expert-box {
+  min-width: 0;
+  margin-top: 14px;
+}
+.expert-modes,
+.expert-examples,
+.expert-steps,
+.expert-steps > div,
+.expert-plan b,
+.expert-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.expert-modes button,
+.expert-examples button {
+  font-size: 12px;
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  line-height: 1.45;
+  border-radius: 7px;
+}
+.expert-modes [aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--mint-line);
+  font-weight: 620;
+}
+.expert-examples {
+  margin: 6px 0 0;
+  gap: 10px;
+}
+.expert-examples button,
+.expert-file {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+.expert-file {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.expert-file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.expert-file:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.expert-plan {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 14px;
+  padding: 14px 16px;
+}
+.expert-plan b {
+  font-size: 13px;
+  gap: 7px;
+  font-weight: 620;
+}
+.expert-plan b svg {
+  color: var(--accent);
+}
+.expert-plan small,
+.expert-box .en-import small {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.7;
+}
+.expert-steps {
+  gap: 6px;
+  margin: 13px 0;
+}
+.expert-steps > div > div {
+  display: grid;
+  gap: 4px;
+}
+.expert-steps span {
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--accent);
+  border: 1px solid var(--mint-line);
+  padding: 5px 11px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 560;
+}
+.expert-steps svg {
+  color: var(--sub);
+}
+@container (max-width:500px) {
+  .expert-plan {
+    padding: 10px;
+  }
+  .expert-steps {
+    gap: 3px;
+  }
+  .expert-steps span {
+    padding: 5px 7px;
+  }
+  .expert-modes button {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+}

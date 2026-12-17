@@ -1,0 +1,419 @@
+.arch-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--base);
+}
+.arch-page.full {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+}
+.arch-top,
+.arch-foot,
+.arch-inspect-actions,
+.arch-layer,
+.layer-tag,
+.arch-node > div,
+.arch-zoom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.arch-top {
+  padding: 13px 21px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.arch-top .segments {
+  height: 36px;
+  padding: 3px;
+  flex: none;
+}
+.arch-top .segments button {
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 4px 11px;
+}
+.arch-search {
+  width: clamp(212px, 21vw, 360px);
+}
+.arch-search .loc-results {
+  top: calc(100% + 5px);
+  left: 0;
+  width: min(470px, 84vw);
+  max-height: 50dvh;
+  overflow: auto;
+}
+.loc-results button {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  font: 12px/1.6 var(--mono);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.loc-results button:hover {
+  background: var(--raised);
+}
+.arch-work {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(249px, 22vw, 337px);
+  min-height: 0;
+}
+.arch-board {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.arch-viewport {
+  overflow: auto;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overscroll-behavior: contain;
+  cursor: grab;
+  user-select: none;
+  background-color: var(--well);
+  background-image:
+    radial-gradient(ellipse at 40% 30%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 72%),
+    radial-gradient(color-mix(in srgb, var(--focus-border) 67%, transparent) 0.8px, transparent 1px);
+  background-size:
+    auto,
+    20px 20px;
+}
+.arch-viewport:active {
+  cursor: grabbing;
+}
+.arch-stage {
+  margin: auto;
+  position: relative;
+  flex: none;
+}
+.arch-world {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+}
+.arch-layer {
+  font-size: 13px;
+  color: var(--node);
+  width: 186px;
+  position: absolute;
+  top: 15px;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.arch-layer small {
+  font: 11px var(--mono);
+  color: var(--sub);
+}
+.arch-node,
+.arch-layer,
+.layer-tag {
+  --node: var(--accent);
+}
+:is(.arch-node, .arch-layer, .layer-tag).ui {
+  --node: var(--blue);
+}
+:is(.arch-node, .arch-layer, .layer-tag).api {
+  --node: var(--accent);
+}
+:is(.arch-node, .arch-layer, .layer-tag).service {
+  --node: var(--purple);
+}
+:is(.arch-node, .arch-layer, .layer-tag).data {
+  --node: var(--orange);
+}
+:is(.arch-node, .arch-layer, .layer-tag).test {
+  --node: var(--danger);
+}
+:is(.arch-node, .arch-layer, .layer-tag).common {
+  --node: var(--sub);
+}
+.wires {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wires g {
+  stroke: var(--focus-border);
+  stroke-width: 1.5;
+  fill: none;
+  opacity: 0.8;
+}
+.wires .lit {
+  stroke: color-mix(in srgb, var(--accent) 58%, var(--focus-border));
+  stroke-width: 2;
+  opacity: 1;
+}
+.wires .segment {
+  stroke: var(--accent);
+  stroke-width: 2.3;
+  stroke-dasharray: 12 88;
+  animation: flow 2.1s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.arch-node {
+  position: absolute;
+  padding: 10px 13px;
+  justify-content: stretch;
+  display: grid;
+  background: var(--surface);
+  border-color: var(--focus-border);
+  text-align: left;
+  gap: 6px;
+  box-shadow: 0 3px 12px #0001;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.arch-node[aria-pressed='true'],
+.arch-node:hover {
+  border-color: var(--node);
+  background: color-mix(in srgb, var(--node) 9%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--node) 8%, transparent);
+}
+.arch-node.faded {
+  opacity: 0.46;
+}
+.arch-node > div {
+  gap: 8px;
+  min-width: 0;
+}
+.arch-node svg,
+.layer-tag svg {
+  color: var(--node);
+}
+.arch-node small,
+.arch-node strong,
+.arch-set button strong,
+.arch-set button small {
+  overflow: hidden;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.arch-node strong {
+  font-size: 13px;
+  color: var(--text);
+}
+.arch-node small {
+  font-size: 11px;
+  font-weight: 400;
+}
+.arch-node em {
+  font-size: 10px;
+  padding: 1px 5px;
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  color: var(--danger);
+  border-radius: 5px;
+  margin-left: auto;
+}
+.arch-zoom {
+  position: absolute;
+  left: 17px;
+  bottom: 18px;
+  padding: 4px;
+  gap: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 9px;
+}
+.arch-zoom button {
+  padding: 6px;
+  background: transparent;
+  border: 0;
+}
+.arch-zoom button:hover {
+  background: var(--raised);
+}
+.arch-zoom small {
+  min-width: 42px;
+  text-align: center;
+  font: 12px var(--mono);
+}
+.arch-foot {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  min-height: 48px;
+  flex-wrap: wrap;
+}
+.arch-side {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  min-width: 0;
+  overflow: auto;
+}
+.arch-inspect {
+  padding: 22px 19px;
+}
+.layer-tag {
+  color: var(--node);
+  font-size: 12px;
+  gap: 6px;
+}
+.arch-inspect h3 {
+  margin-top: 12px;
+  font-size: 17px;
+  word-break: break-word;
+}
+.arch-inspect code.full-path {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 6px;
+  display: block;
+}
+.arch-inspect-actions {
+  margin-top: 18px;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.arch-inspect-actions button {
+  font-size: 12px;
+  padding: 8px 10px;
+  flex: 1;
+}
+.arch-set {
+  padding-top: 15px;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 6px;
+}
+.arch-set h4 {
+  font-weight: 550;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.arch-set h4 small {
+  padding-left: 4px;
+}
+.arch-set button {
+  background: transparent;
+  border: 0;
+  justify-content: start;
+  text-align: left;
+  padding: 8px 4px;
+  gap: 8px;
+  font-size: 12px;
+}
+.arch-set button:hover {
+  background: var(--hover);
+}
+.arch-set button > svg:last-child {
+  margin-left: auto;
+  color: var(--faint);
+}
+.arch-set button > svg:first-child {
+  color: var(--accent);
+  width: 14px;
+}
+.arch-set button > div,
+.arch-set button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.arch-set button small {
+  margin-top: 3px;
+  font-size: 11px;
+}
+.arch-set p {
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.arch-set.symbols > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.arch-set.symbols code {
+  background: var(--well);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 11px;
+  color: var(--body);
+}
+.member-picker {
+  display: grid;
+  padding: 14px 19px 0;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.member-picker select {
+  background: var(--well);
+  border: 1px solid var(--focus-border);
+  border-radius: 7px;
+  padding: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.arch-viewport .blank-main {
+  margin: auto;
+}
+@media (max-width: 860px) {
+  .arch-work {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(230px, 1.4fr) minmax(135px, 1fr);
+  }
+  .arch-side {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .arch-top {
+    gap: 6px;
+    padding: 9px 13px;
+  }
+  .arch-search {
+    width: 100%;
+  }
+  .arch-top .segments button {
+    padding: 3px 8px;
+  }
+  .arch-inspect {
+    padding: 14px;
+  }
+  .arch-foot {
+    padding: 8px 12px;
+  }
+  .arch-foot small:last-child {
+    display: none;
+  }
+  .arch-top .text-subtle {
+    font-size: 11px;
+    gap: 4px;
+  }
+}
+@media (max-width: 460px) {
+  .arch-top .segments button {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  .arch-top {
+    gap: 4px;
+  }
+  .arch-foot small {
+    font-size: 11px;
+  }
+  .arch-top .text-subtle > svg {
+    display: none;
+  }
+}
